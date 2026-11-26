@@ -1,0 +1,90 @@
+@import "tailwindcss";
+
+@theme {
+  --font-display: "Syne", "Plus Jakarta Sans", sans-serif;
+  --font-sans: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+
+  --color-forest: #1e3a2e;
+  --color-teal-deep: #0f3d3e;
+  --color-obsidian: #060e0c;
+  --color-copper: #c87842;
+  --color-copper-light: #df9866;
+  --color-ivory: #f3efe6;
+}
+
+:root {
+  color-scheme: dark;
+  --bg-primary: #060e0c;
+  --bg-forest: #1e3a2e;
+  --bg-teal: #0f3d3e;
+  --accent-copper: #c87842;
+  --text-ivory: #f3efe6;
+}
+
+html {
+  scroll-behavior: smooth;
+  background-color: #081814;
+  color: #f3efe6;
+  font-family: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, sans-serif;
+}
+
+body {
+  overflow-x: clip;
+  background:
+    radial-gradient(circle at 60% 18%, rgba(15, 61, 62, 0.72) 0%, transparent 52%),
+    radial-gradient(circle at 15% 58%, rgba(30, 58, 46, 0.55) 0%, transparent 50%),
+    radial-gradient(circle at 82% 88%, rgba(15, 61, 62, 0.62) 0%, transparent 50%),
+    linear-gradient(180deg, #081814 0%, #0b221c 48%, #0e2c25 100%);
+  min-height: 100vh;
+}
+
+.studio-grain {
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 240 240' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)' opacity='0.04'/%3E%3C/svg%3E");
+}
+
+.font-editorial {
+  font-family: "Syne", "Plus Jakarta Sans", sans-serif;
+}
+
+.font-sans-bold {
+  font-family: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, sans-serif;
+}
+
+.font-mono-tech {
+  font-family: "JetBrains Mono", ui-monospace, monospace;
+}
+
+@keyframes marquee-slide {
+  0% {
+    transform: translateX(0%);
+  }
+  100% {
+    transform: translateX(-50%);
+  }
+}
+
+.animate-marquee {
+  display: flex;
+  width: max-content;
+  animation: marquee-slide 28s linear infinite;
+}
+
+.perspective-stage {
+  perspective: 1400px;
+}
+
+/* Hide system cursor cleanly when custom studio reticle is active on pointer:fine */
+html.has-studio-cursor,
+html.has-studio-cursor * {
+  cursor: none !important;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .animate-marquee {
+    animation: none;
+  }
+}
