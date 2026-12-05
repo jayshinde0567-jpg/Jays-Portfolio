@@ -15,6 +15,7 @@ export interface AchievementEntry {
   timeframe: string;
   credentialId?: string;
   credentialUrl?: string;
+  certificateImage?: string;
   highlights: string[];
   skills: string[];
 }
