@@ -84,7 +84,7 @@ const GlassCertCard: React.FC<GlassCertCardProps> = ({
         }
       }}
       aria-label={`View certificate details for ${entry.title}`}
-      className="group relative flex cursor-pointer flex-col justify-between overflow-hidden rounded-[22px] border border-white/15 bg-gradient-to-br from-white/[0.09] via-[#0f3d3e]/35 to-[#1e3a2e]/40 p-6 shadow-[0_20px_48px_rgba(0,0,0,0.36),inset_0_1px_0_rgba(255,255,255,0.22)] backdrop-blur-2xl transition-colors duration-300 hover:border-[#c87842]/55 focus:outline-none focus-visible:ring-2 focus-visible:ring-[#c87842]"
+      className="group relative flex cursor-pointer flex-col justify-between overflow-hidden rounded-2xl border border-white/14 bg-gradient-to-br from-white/[0.075] via-[#0c3130]/38 to-[#132920]/45 p-6 shadow-[0_20px_50px_rgba(0,0,0,0.34),inset_0_1px_0_rgba(255,255,255,0.18)] backdrop-blur-2xl transition-colors duration-300 hover:border-[#c87842]/60 focus:outline-none focus-visible:ring-2 focus-visible:ring-[#c87842]"
     >
       {/* Dynamic cursor-tracking specular glass glare */}
       {!reducedMotion && (
@@ -156,21 +156,22 @@ const GlassCertCard: React.FC<GlassCertCardProps> = ({
         </ul>
       </div>
 
-      {/* Bottom Skills + Preview Action */}
+      {/* Bottom Skills + Subtle Inspect Hint */}
       <div className="relative z-10 mt-6 flex items-center justify-between gap-3 border-t border-white/10 pt-3.5">
         <div className="flex flex-wrap gap-1.5">
           {entry.skills.map((skill) => (
             <span
               key={skill}
-              className="rounded-md border border-white/12 bg-black/20 px-2.5 py-0.5 text-[11px] font-medium text-[#f3efe6]/80"
+              className="border border-white/12 bg-black/20 px-2 py-0.5 font-mono-tech text-[10px] font-medium text-[#f3efe6]/80"
             >
               {skill}
             </span>
           ))}
         </div>
 
-        <span className="inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-full border border-white/18 bg-white/5 text-[#f3efe6]/75 transition-all duration-300 group-hover:border-[#c87842] group-hover:bg-[#c87842] group-hover:text-[#060e0c]">
-          <Maximize2 className="h-3.5 w-3.5" />
+        <span className="inline-flex shrink-0 items-center gap-1.5 font-mono-tech text-[10px] font-semibold tracking-[0.12em] text-[#c87842] uppercase opacity-80 transition-all duration-300 group-hover:translate-x-0.5 group-hover:opacity-100">
+          <span>Inspect</span>
+          <Maximize2 className="h-3 w-3" />
         </span>
       </div>
     </motion.article>
